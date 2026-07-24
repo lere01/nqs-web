@@ -154,6 +154,14 @@ function renderResults() {
 
   renderCorr(r, h);
   renderHist(r);
+  renderSk(r);
+  {
+    const { nk, grid, max } = r.sk;
+    const peak = grid.indexOf(max);
+    $("sk-hint").textContent =
+      `peak S(k)/N = ${max.toFixed(3)} at k = (${(peak % nk / (nk - 1)).toFixed(2)}π, ` +
+      `${(Math.floor(peak / nk) / (nk - 1)).toFixed(2)}π)`;
+  }
   renderConfig();
   $("corr-hint").textContent = `C(d) = ⟨sᵢ sᵢ₊d⟩ along x and y (open pairs), ${r.num_samples.toLocaleString()} samples`;
   $("footing").textContent =
@@ -220,6 +228,53 @@ function renderHist(r) {
   el("text", { x: 24, y: 10, class: "plot-tick" }, svg).textContent = "|m_st| per sample";
 }
 
+function renderSk(r) {
+  const svg = $("sk-plot");
+  svg.replaceChildren();
+  const W = svg.clientWidth || 330, H = svg.clientHeight || 280;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const { nk, grid, max } = r.sk;
+  const pad = { l: 30, r: 56, t: 18, b: 26 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const cw = pw / nk, ch = ph / nk;
+  const scale = max || 1;
+  const mix = (t) =>
+    `color-mix(in oklch, var(--heat-hi) ${(Math.max(0, Math.min(t, 1)) * 100).toFixed(1)}%, var(--heat-lo))`;
+  const cells = el("g", {}, svg);
+  for (let iy = 0; iy < nk; iy++) {
+    for (let ix = 0; ix < nk; ix++) {
+      const v = grid[iy * nk + ix];
+      // iy indexes ky, drawn bottom-up; +0.5 overlap hides hairline seams
+      const rect = el("rect", {
+        x: pad.l + ix * cw, y: pad.t + (nk - 1 - iy) * ch,
+        width: cw + 0.5, height: ch + 0.5, fill: mix(v / scale),
+      }, cells);
+      const tip = document.createElementNS(SVGNS, "title");
+      tip.textContent =
+        `S(k)/N = ${v.toFixed(4)} at k = (${(ix / (nk - 1)).toFixed(2)}π, ${(iy / (nk - 1)).toFixed(2)}π)`;
+      rect.appendChild(tip);
+    }
+  }
+  const corners = [
+    ["Γ (0,0)", pad.l, H - pad.b + 12, "start"],
+    ["X (π,0)", pad.l + pw, H - pad.b + 12, "end"],
+    ["(0,π)", pad.l, pad.t - 5, "start"],
+    ["M (π,π)", pad.l + pw, pad.t - 5, "end"],
+  ];
+  for (const [label, x, y, anchor] of corners) {
+    el("text", { x, y, class: "plot-tick", "text-anchor": anchor }, svg).textContent = label;
+  }
+  const bx = pad.l + pw + 14, steps = 24, sh = ph / steps;
+  for (let s = 0; s < steps; s++) {
+    el("rect", {
+      x: bx, y: pad.t + (steps - 1 - s) * sh, width: 10, height: sh + 0.5,
+      fill: mix((s + 0.5) / steps),
+    }, svg);
+  }
+  el("text", { x: bx, y: pad.t - 5, class: "plot-tick" }, svg).textContent = max.toFixed(2);
+  el("text", { x: bx + 2, y: H - pad.b + 12, class: "plot-tick" }, svg).textContent = "0";
+}
+
 // ---- configuration viewer ----------------------------------------------
 
 function renderConfig() {
@@ -279,7 +334,8 @@ function provenance() {
 
 function drawnSpins() {
   const { bank, drawn } = state;
-  return drawn.indices.map((idx) => sampleSpins(bank.payload, idx, bank.header));
+  // indices is a Uint32Array; its .map() would coerce each spin row to a number
+  return Array.from(drawn.indices, (idx) => sampleSpins(bank.payload, idx, bank.header));
 }
 
 function save(blob, name) {
@@ -287,7 +343,7 @@ function save(blob, name) {
   a.href = URL.createObjectURL(blob);
   a.download = name;
   a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
 }
 
 $("dl-csv").onclick = () => {

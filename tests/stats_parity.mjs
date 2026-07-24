@@ -57,6 +57,23 @@ for (const refFile of readdirSync(refDir).filter((f) => f.endsWith(".json"))) {
     }
   }
 
+  // S(k) self-consistency: the [0,pi]^2 grid corners are the high-symmetry
+  // points, which must reproduce the order parameters computed by the
+  // independent popcount-mask path.
+  {
+    const { nk, grid } = got.sk;
+    const corner = (ix, iy) => grid[iy * nk + ix];
+    const identities = [
+      ["S(0,0)/N = ferro", corner(0, 0), got.order_ferro_z2.value],
+      ["S(pi,0)/N = stripe_x", corner(nk - 1, 0), got.order_stripe_x_z2.value],
+      ["S(0,pi)/N = stripe_y", corner(0, nk - 1), got.order_stripe_y_z2.value],
+      ["S(pi,pi)/N = neel", corner(nk - 1, nk - 1), got.order_neel_z2.value],
+    ];
+    for (const [label, a, b] of identities) {
+      check(`${ref.bank} ${label}`, close(a, b), `${a} vs ${b}`);
+    }
+  }
+
   // Header consistency (torch float32 pipeline): loose.
   for (const key of ["order_neel_z2", "order_stripe_x_z2", "order_stripe_y_z2", "order_ferro_z2"]) {
     const h = header.observables_full_bank[key];

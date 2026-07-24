@@ -141,19 +141,30 @@ export function computeObservables(payload, indices, header) {
   };
   const neelOrderPerSample = new Float64Array(indices.length);
 
-  // Axis correlators over open pairs: C_x(d) = <s_i s_j>, j = (x+d, y).
-  const corrPairs = { x: [], y: [] };
-  for (let d = 1; d < Lx; d++) {
-    const px = [];
-    for (let i = 0; i < numSites; i++) if (Math.floor(i / Ly) + d < Lx) px.push([i, i + d * Ly]);
-    corrPairs.x.push(px);
+  // All unordered site pairs binned by displacement (dx, dy) with dx >= 0
+  // (and dy > 0 when dx = 0); C(-d) = C(d) covers the rest. One integer
+  // product-sum per bin per sample feeds both the axis cuts C_x/C_y and
+  // the structure factor S(k) — a single cosine transform after the loop.
+  const nBins = Lx * (2 * Ly - 1);
+  const binOf = (dx, dy) => dx * (2 * Ly - 1) + dy + Ly - 1;
+  const nPairs = (numSites * (numSites - 1)) / 2;
+  const pairA = new Uint16Array(nPairs);
+  const pairB = new Uint16Array(nPairs);
+  const pairBin = new Uint16Array(nPairs);
+  const binPairs = new Uint32Array(nBins);
+  {
+    let p = 0;
+    for (let i = 0; i < numSites; i++) {
+      for (let j = i + 1; j < numSites; j++, p++) {
+        const bin = binOf(Math.floor(j / Ly) - Math.floor(i / Ly), (j % Ly) - (i % Ly));
+        pairA[p] = i;
+        pairB[p] = j;
+        pairBin[p] = bin;
+        binPairs[bin] += 1;
+      }
+    }
   }
-  for (let d = 1; d < Ly; d++) {
-    const py = [];
-    for (let i = 0; i < numSites; i++) if ((i % Ly) + d < Ly) py.push([i, i + d]);
-    corrPairs.y.push(py);
-  }
-  const corrSum = { x: new Float64Array(corrPairs.x.length), y: new Float64Array(corrPairs.y.length) };
+  const binSum = new Float64Array(nBins);
   const spins = new Int8Array(numSites);
 
   for (let s = 0; s < indices.length; s++) {
@@ -187,18 +198,55 @@ export function computeObservables(payload, indices, header) {
     for (let i = 0; i < numSites; i++) {
       spins[i] = payload[off + (i >> 3)] & (0x80 >> (i & 7)) ? -1 : 1;
     }
-    for (const axis of ["x", "y"]) {
-      const groups = corrPairs[axis];
-      for (let d = 0; d < groups.length; d++) {
-        let sum = 0;
-        const pairs = groups[d];
-        for (let p = 0; p < pairs.length; p++) sum += spins[pairs[p][0]] * spins[pairs[p][1]];
-        corrSum[axis][d] += sum / pairs.length;
-      }
+    for (let p = 0; p < nPairs; p++) {
+      binSum[pairBin[p]] += spins[pairA[p]] * spins[pairB[p]];
     }
   }
 
   const n = indices.length;
+
+  const corr_x = [];
+  const corr_y = [];
+  for (let d = 1; d < Lx; d++) {
+    const b = binOf(d, 0);
+    corr_x.push(binSum[b] / (binPairs[b] * n));
+  }
+  for (let d = 1; d < Ly; d++) {
+    const b = binOf(0, d);
+    corr_y.push(binSum[b] / (binPairs[b] * n));
+  }
+
+  // Static structure factor per site, S(k)/N with
+  // S(k) = (1/N) sum_ij e^{ik.(ri-rj)} <s_i s_j>, on a [0,pi]^2 grid.
+  // Grid endpoints are the high-symmetry points, so the corners equal the
+  // table's order parameters exactly: (0,0) ferro <m^2>, (pi,0) stripe-x,
+  // (0,pi) stripe-y, (pi,pi) Neel <m_st^2>.
+  const NK = 25;
+  const binDx = new Int16Array(nBins);
+  const binDy = new Int16Array(nBins);
+  for (let dx = 0; dx < Lx; dx++) {
+    for (let dy = -(Ly - 1); dy < Ly; dy++) {
+      const b = binOf(dx, dy);
+      binDx[b] = dx;
+      binDy[b] = dy;
+    }
+  }
+  const skGrid = new Float64Array(NK * NK);
+  let skMax = 0;
+  for (let iy = 0; iy < NK; iy++) {
+    const ky = (iy * Math.PI) / (NK - 1);
+    for (let ix = 0; ix < NK; ix++) {
+      const kx = (ix * Math.PI) / (NK - 1);
+      let acc2 = 0;
+      for (let b = 0; b < nBins; b++) {
+        if (binPairs[b]) acc2 += Math.cos(kx * binDx[b] + ky * binDy[b]) * binSum[b];
+      }
+      const v = (1 + (2 * acc2) / (numSites * n)) / numSites;
+      skGrid[iy * NK + ix] = v;
+      if (v > skMax) skMax = v;
+    }
+  }
+
   const stripeMax =
     acc.stripe_x_z2.mean >= acc.stripe_y_z2.mean ? acc.stripe_x_z2 : acc.stripe_y_z2;
   return {
@@ -213,8 +261,9 @@ export function computeObservables(payload, indices, header) {
     order_stripe_z2: stripeMax.out(),
     order_density: acc.density.out(),
     order_checkerboard_density2: acc.checkerboard_density2.out(),
-    corr_x: [...corrSum.x].map((v) => v / n),
-    corr_y: [...corrSum.y].map((v) => v / n),
+    corr_x,
+    corr_y,
+    sk: { nk: NK, grid: skGrid, max: skMax },
     neel_histogram: histogram(neelOrderPerSample, 40),
   };
 }

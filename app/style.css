@@ -14,6 +14,8 @@
   --accent-soft: rgba(79, 70, 229, 0.14);
   --ok: #047857;
   --warn: #b45309;
+  --heat-lo: #eef0fa;
+  --heat-hi: #312e81;
   --trace-0: #6366f1; --trace-1: #0ea5e9; --trace-2: #10b981;
   --trace-3: #f59e0b; --trace-4: #ec4899; --trace-5: #8b5cf6;
   --trace-6: #14b8a6; --trace-7: #f43f5e;
@@ -36,6 +38,8 @@
     --accent-soft: rgba(129, 140, 248, 0.16);
     --ok: #34d399;
     --warn: #fbbf24;
+    --heat-lo: #1a2033;
+    --heat-hi: #a3b0ff;
     color-scheme: dark;
   }
 }
@@ -44,13 +48,15 @@
   --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ee;
   --text: #1a1d23; --text-soft: #5a6070; --line: #e2e2df;
   --accent: #4f46e5; --accent-soft: rgba(79, 70, 229, 0.14);
-  --ok: #047857; --warn: #b45309; color-scheme: light;
+  --ok: #047857; --warn: #b45309;
+  --heat-lo: #eef0fa; --heat-hi: #312e81; color-scheme: light;
 }
 :root[data-theme="dark"] {
   --bg: #0b0e14; --surface: #12161f; --surface-2: #1a1f2b;
   --text: #e6e8ee; --text-soft: #99a0b0; --line: #232937;
   --accent: #818cf8; --accent-soft: rgba(129, 140, 248, 0.16);
-  --ok: #34d399; --warn: #fbbf24; color-scheme: dark;
+  --ok: #34d399; --warn: #fbbf24;
+  --heat-lo: #1a2033; --heat-hi: #a3b0ff; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -174,6 +180,8 @@ input[type="checkbox"] { accent-color: var(--accent); }
 
 .plot { width: 100%; height: 220px; display: block; }
 .plot.inset { width: 250px; height: 140px; flex-shrink: 0; }
+.plot.sk { width: 330px; height: 280px; flex-shrink: 0; }
+.sk-note { flex: 1; min-width: 200px; }
 .inset-row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-top: 6px; }
 .plot-grid { stroke: var(--line); stroke-width: 1; }
 .plot-tick { fill: var(--text-soft); font-size: 10.5px; font-family: var(--mono); }
