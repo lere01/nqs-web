@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sampling playground — exact samples from neural quantum states</title>
+<meta name="description"
+      content="Draw exact samples from trained neural-quantum-state models and compute observables — entirely in your browser, from sealed sample banks.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">|ψ|²</span>
+    <span class="brand-name">sampling playground</span>
+    <span class="brand-tag">exact samples from neural quantum states</span>
+  </div>
+  <nav class="masthead-links">
+    <a href="https://lere01.github.io/">home</a>
+    <a href="https://github.com/lere01/nqs-web">source</a>
+    <button id="theme-toggle" class="ghost" aria-label="Toggle color theme">◐</button>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside class="panel" aria-label="Model and draw controls">
+    <section class="field-group">
+      <h2>Model — J1-J2 Heisenberg</h2>
+      <div class="chips" id="lattice-chips" role="radiogroup" aria-label="Lattice"></div>
+      <div class="chips" id="phase-chips" role="radiogroup" aria-label="J2 coupling"></div>
+      <p class="hint" id="model-info">loading registry…</p>
+    </section>
+
+    <section class="field-group">
+      <h2>Draw</h2>
+      <div class="field-row">
+        <label>samples <input id="num-samples" type="number" min="16" max="131072" step="1" value="4096"></label>
+        <label>seed <input id="seed" type="number" min="0" max="4294967295" step="1" value="1"></label>
+      </div>
+      <button id="draw-button" class="run-button" disabled>Draw samples</button>
+      <p class="hint">Every draw is reproducible: the subset is determined by
+        (bank hash, seed, count) under the documented
+        <code>nqsw-draw-v1</code> scheme.</p>
+    </section>
+
+    <section class="field-group">
+      <h2>Download drawn set</h2>
+      <div class="field-row">
+        <button id="dl-csv" class="ghost" disabled>CSV</button>
+        <button id="dl-json" class="ghost" disabled>JSON</button>
+        <button id="dl-npy" class="ghost" disabled>NPY</button>
+      </div>
+    </section>
+
+    <section class="field-group">
+      <h2>What this is</h2>
+      <p class="hint">Each bank holds 131,072 <em>exact</em> configurations
+        drawn from |ψ(σ)|² of a trained mixer-family model — autoregressive
+        models sample exactly, so any subset is i.i.d. with clean √n error
+        bars. Banks are sealed (SHA-256, verified before use) with the
+        checkpoint hash and training references inside.</p>
+      <p class="hint">Samples live in the Sz = 0 sector (total magnetization
+        is zero by construction). Energy needs wavefunction amplitudes and
+        is not computable from samples; diagonal observables are.
+        Repeated draws reuse the same 131,072-sample pool.</p>
+      <p class="hint">Nothing leaves your browser after the bank download.</p>
+    </section>
+  </aside>
+
+  <div class="stage">
+    <section class="card" aria-label="Observables">
+      <div class="card-head"><h2>Observables</h2><div class="badges" id="obs-badges"></div></div>
+      <table class="chain-table" id="obs-table"></table>
+    </section>
+
+    <section class="card" aria-label="Correlations">
+      <div class="card-head"><h2>Spin correlations</h2><span class="hint" id="corr-hint"></span></div>
+      <div class="inset-row">
+        <svg id="corr-plot" class="plot" role="img" aria-label="Two-point correlators along x and y"></svg>
+        <svg id="hist-plot" class="plot inset" role="img" aria-label="Staggered magnetization histogram"></svg>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Configurations">
+      <div class="card-head">
+        <h2>Configurations</h2>
+        <div class="field-row">
+          <button id="cfg-prev" class="ghost" disabled>‹</button>
+          <span class="hint" id="cfg-label">—</span>
+          <button id="cfg-next" class="ghost" disabled>›</button>
+          <button id="cfg-play" class="ghost" disabled>play</button>
+        </div>
+      </div>
+      <svg id="lattice" class="lattice" role="img" aria-label="Sampled spin configuration"></svg>
+    </section>
+  </div>
+</main>
+
+<footer class="footing" id="footing">sealed sample banks · verified in-browser · no server</footer>
+</body>
+</html>

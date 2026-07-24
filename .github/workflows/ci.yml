@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gates:
+    name: Parity gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@v5
+      - name: Bank format round-trip + tamper detection
+        run: uv run tests/test_nqsb_roundtrip.py
+      - name: Regenerate float64 references from committed banks
+        run: |
+          uv run tests/make_reference.py banks/j1j2-4x4-dpmixer-J2_0.5.nqsb
+          uv run tests/make_reference.py banks/j1j2-10x10-hdpmixer-J2_0.8.nqsb
+      - name: Stats + draw + header parity
+        run: node tests/stats_parity.mjs
+      - name: App modules parse
+        run: |
+          node --check app/app.js
+          node --input-type=module -e "import('./app/core.js')"

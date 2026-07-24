@@ -1,0 +1,329 @@
+{
+ "format": "nqsw-registry-v1",
+ "banks": [
+  {
+   "id": "j1j2-10x10-hdpmixer-J2_0.0",
+   "file": "j1j2-10x10-hdpmixer-J2_0.0.nqsb",
+   "sha256": "03b1f72eb56b53cb1c15757f3e9a07ae3023d6c58399e896f7ee4c4162c2b43f",
+   "bytes": 1705496,
+   "facets": {
+    "system": "j1j2",
+    "arch": "hdpmixer",
+    "lattice": "10x10",
+    "phase": "J2=0.0",
+    "method": "gauge-anneal"
+   },
+   "num_samples": 131072,
+   "num_sites": 100,
+   "observables": {
+    "order_magnetization_z": 0.0,
+    "order_magnetization_z_std": 0.0,
+    "order_abs_magnetization_z": 0.0,
+    "order_ferro_z2": 0.0,
+    "order_neel_z2": 0.08303491771221161,
+    "order_stripe_x_z2": 0.0077461665496230125,
+    "order_stripe_y_z2": 0.007799413055181503,
+    "order_stripe_z2": 0.007799413055181503,
+    "order_density": 0.5,
+    "order_checkerboard_density2": 0.020758729428052902
+   }
+  },
+  {
+   "id": "j1j2-10x10-hdpmixer-J2_0.2",
+   "file": "j1j2-10x10-hdpmixer-J2_0.2.nqsb",
+   "sha256": "52aa820f294b5d15ea14835d7bc6e391e030e41312a269d4414d75ae5a56a9e3",
+   "bytes": 1705491,
+   "facets": {
+    "system": "j1j2",
+    "arch": "hdpmixer",
+    "lattice": "10x10",
+    "phase": "J2=0.2",
+    "method": "gauge-anneal"
+   },
+   "num_samples": 131072,
+   "num_sites": 100,
+   "observables": {
+    "order_magnetization_z": 0.0,
+    "order_magnetization_z_std": 0.0,
+    "order_abs_magnetization_z": 0.0,
+    "order_ferro_z2": 0.0,
+    "order_neel_z2": 0.06824970245361328,
+    "order_stripe_x_z2": 0.007655419409275055,
+    "order_stripe_y_z2": 0.007662487216293812,
+    "order_stripe_z2": 0.007662487216293812,
+    "order_density": 0.5,
+    "order_checkerboard_density2": 0.01706242561340332
+   }
+  },
+  {
+   "id": "j1j2-10x10-hdpmixer-J2_0.5",
+   "file": "j1j2-10x10-hdpmixer-J2_0.5.nqsb",
+   "sha256": "5a8973653d7804ef930874e52c33280531273d91a80b44607eb68990428b52e7",
+   "bytes": 1705493,
+   "facets": {
+    "system": "j1j2",
+    "arch": "hdpmixer",
+    "lattice": "10x10",
+    "phase": "J2=0.5",
+    "method": "gauge-anneal"
+   },
+   "num_samples": 131072,
+   "num_sites": 100,
+   "observables": {
+    "order_magnetization_z": 0.0,
+    "order_magnetization_z_std": 0.0,
+    "order_abs_magnetization_z": 0.0,
+    "order_ferro_z2": 0.0,
+    "order_neel_z2": 0.0454474613070488,
+    "order_stripe_x_z2": 0.007581017445772886,
+    "order_stripe_y_z2": 0.0074431514367461205,
+    "order_stripe_z2": 0.007581017445772886,
+    "order_density": 0.5,
+    "order_checkerboard_density2": 0.0113618653267622
+   }
+  },
+  {
+   "id": "j1j2-10x10-hdpmixer-J2_0.8",
+   "file": "j1j2-10x10-hdpmixer-J2_0.8.nqsb",
+   "sha256": "3346b3ac6f2e003dd98a5d8e856d10e0c03772b1e5e73629ab30d795819f38bc",
+   "bytes": 1705493,
+   "facets": {
+    "system": "j1j2",
+    "arch": "hdpmixer",
+    "lattice": "10x10",
+    "phase": "J2=0.8",
+    "method": "gauge-anneal"
+   },
+   "num_samples": 131072,
+   "num_sites": 100,
+   "observables": {
+    "order_magnetization_z": 0.0,
+    "order_magnetization_z_std": 0.0,
+    "order_abs_magnetization_z": 0.0,
+    "order_ferro_z2": 0.0,
+    "order_neel_z2": 0.004676696378737688,
+    "order_stripe_x_z2": 0.013837695121765137,
+    "order_stripe_y_z2": 0.07345174252986908,
+    "order_stripe_z2": 0.07345174252986908,
+    "order_density": 0.5,
+    "order_checkerboard_density2": 0.001169174094684422
+   }
+  },
+  {
+   "id": "j1j2-10x10-hdpmixer-J2_1.0",
+   "file": "j1j2-10x10-hdpmixer-J2_1.0.nqsb",
+   "sha256": "cbf61779922133c3994a6ed017aaacbfa8ed28bb7be1868f11bcbd8265d87796",
+   "bytes": 1705493,
+   "facets": {
+    "system": "j1j2",
+    "arch": "hdpmixer",
+    "lattice": "10x10",
+    "phase": "J2=1.0",
+    "method": "gauge-anneal"
+   },
+   "num_samples": 131072,
+   "num_sites": 100,
+   "observables": {
+    "order_magnetization_z": 0.0,
+    "order_magnetization_z_std": 0.0,
+    "order_abs_magnetization_z": 0.0,
+    "order_ferro_z2": 0.0,
+    "order_neel_z2": 0.0028060057666152716,
+    "order_stripe_x_z2": 0.023666270077228546,
+    "order_stripe_y_z2": 0.0689813643693924,
+    "order_stripe_z2": 0.0689813643693924,
+    "order_density": 0.5,
+    "order_checkerboard_density2": 0.0007015014416538179
+   }
+  },
+  {
+   "id": "j1j2-4x4-dpmixer-J2_-1.0",
+   "file": "j1j2-4x4-dpmixer-J2_-1.0.nqsb",
+   "sha256": "1517c4ccacd3ee02b1389910645c7843c11bbd373c1fd25b45daaa52ae0dbc18",
+   "bytes": 263663,
+   "facets": {
+    "system": "j1j2",
+    "arch": "dpmixer",
+    "lattice": "4x4",
+    "phase": "J2=-1.0",
+    "method": "gauge-anneal"
+   },
+   "num_samples": 131072,
+   "num_sites": 16,
+   "observables": {
+    "order_magnetization_z": 0.0,
+    "order_magnetization_z_std": 0.0,
+    "order_abs_magnetization_z": 0.0,
+    "order_ferro_z2": 0.0,
+    "order_neel_z2": 0.40500879287719727,
+    "order_stripe_x_z2": 0.04163169860839844,
+    "order_stripe_y_z2": 0.04162740707397461,
+    "order_stripe_z2": 0.04163169860839844,
+    "order_density": 0.5,
+    "order_checkerboard_density2": 0.10125219821929932
+   }
+  },
+  {
+   "id": "j1j2-4x4-dpmixer-J2_0.5",
+   "file": "j1j2-4x4-dpmixer-J2_0.5.nqsb",
+   "sha256": "1e6932e57f83e5160e36954ade74b86c3227cef8234171a06880f9a1878e5edb",
+   "bytes": 263653,
+   "facets": {
+    "system": "j1j2",
+    "arch": "dpmixer",
+    "lattice": "4x4",
+    "phase": "J2=0.5",
+    "method": "gauge-anneal"
+   },
+   "num_samples": 131072,
+   "num_sites": 16,
+   "observables": {
+    "order_magnetization_z": 0.0,
+    "order_magnetization_z_std": 0.0,
+    "order_abs_magnetization_z": 0.0,
+    "order_ferro_z2": 0.0,
+    "order_neel_z2": 0.21745920181274414,
+    "order_stripe_x_z2": 0.05296754837036133,
+    "order_stripe_y_z2": 0.053802490234375,
+    "order_stripe_z2": 0.053802490234375,
+    "order_density": 0.5,
+    "order_checkerboard_density2": 0.054364800453186035
+   }
+  },
+  {
+   "id": "j1j2-4x4-dpmixer-J2_1.0",
+   "file": "j1j2-4x4-dpmixer-J2_1.0.nqsb",
+   "sha256": "2396c975583c20099f4ce21260520efd56378a48281809b597d87fc327cbb649",
+   "bytes": 263659,
+   "facets": {
+    "system": "j1j2",
+    "arch": "dpmixer",
+    "lattice": "4x4",
+    "phase": "J2=1.0",
+    "method": "gauge-anneal"
+   },
+   "num_samples": 131072,
+   "num_sites": 16,
+   "observables": {
+    "order_magnetization_z": 0.0,
+    "order_magnetization_z_std": 0.0,
+    "order_abs_magnetization_z": 0.0,
+    "order_ferro_z2": 0.0,
+    "order_neel_z2": 0.003980159759521484,
+    "order_stripe_x_z2": 0.19803905487060547,
+    "order_stripe_y_z2": 0.2822718620300293,
+    "order_stripe_z2": 0.2822718620300293,
+    "order_density": 0.5,
+    "order_checkerboard_density2": 0.000995039939880371
+   }
+  },
+  {
+   "id": "j1j2-4x4-dpmixer-J2_2.0",
+   "file": "j1j2-4x4-dpmixer-J2_2.0.nqsb",
+   "sha256": "c62129d58c38d59fdc77673e29e3d748510916fe43d5c4c7fbd99e7af06b683e",
+   "bytes": 263667,
+   "facets": {
+    "system": "j1j2",
+    "arch": "dpmixer",
+    "lattice": "4x4",
+    "phase": "J2=2.0",
+    "method": "gauge-anneal"
+   },
+   "num_samples": 131072,
+   "num_sites": 16,
+   "observables": {
+    "order_magnetization_z": 0.0,
+    "order_magnetization_z_std": 0.0,
+    "order_abs_magnetization_z": 0.0,
+    "order_ferro_z2": 0.0,
+    "order_neel_z2": 0.00044536590576171875,
+    "order_stripe_x_z2": 0.2425069808959961,
+    "order_stripe_y_z2": 0.25570011138916016,
+    "order_stripe_z2": 0.25570011138916016,
+    "order_density": 0.5,
+    "order_checkerboard_density2": 0.00011134147644042969
+   }
+  },
+  {
+   "id": "j1j2-6x6-dpmixer-J2_0.5",
+   "file": "j1j2-6x6-dpmixer-J2_0.5.nqsb",
+   "sha256": "79c731dd0edc3488357a6dd00dd648887335b8ae32b1cb8188b4fbf3e6c74f02",
+   "bytes": 656918,
+   "facets": {
+    "system": "j1j2",
+    "arch": "dpmixer",
+    "lattice": "6x6",
+    "phase": "J2=0.5",
+    "method": "gauge-anneal"
+   },
+   "num_samples": 131072,
+   "num_sites": 36,
+   "observables": {
+    "order_magnetization_z": 0.0,
+    "order_magnetization_z_std": 0.0,
+    "order_abs_magnetization_z": 0.0,
+    "order_ferro_z2": 0.0,
+    "order_neel_z2": 0.12705965340137482,
+    "order_stripe_x_z2": 0.014038744382560253,
+    "order_stripe_y_z2": 0.029799282550811768,
+    "order_stripe_z2": 0.029799282550811768,
+    "order_density": 0.5,
+    "order_checkerboard_density2": 0.031764913350343704
+   }
+  },
+  {
+   "id": "j1j2-6x6-dpmixer-J2_0.8",
+   "file": "j1j2-6x6-dpmixer-J2_0.8.nqsb",
+   "sha256": "b30e00c232db0112b927df49a9be831d5e142f3d16014cb406380d97cfeb52d3",
+   "bytes": 656915,
+   "facets": {
+    "system": "j1j2",
+    "arch": "dpmixer",
+    "lattice": "6x6",
+    "phase": "J2=0.8",
+    "method": "gauge-anneal"
+   },
+   "num_samples": 131072,
+   "num_sites": 36,
+   "observables": {
+    "order_magnetization_z": 0.0,
+    "order_magnetization_z_std": 0.0,
+    "order_abs_magnetization_z": 0.0,
+    "order_ferro_z2": 0.0,
+    "order_neel_z2": 0.012171238660812378,
+    "order_stripe_x_z2": 0.03355793654918671,
+    "order_stripe_y_z2": 0.24685794115066528,
+    "order_stripe_z2": 0.24685794115066528,
+    "order_density": 0.5,
+    "order_checkerboard_density2": 0.0030428096652030945
+   }
+  },
+  {
+   "id": "j1j2-6x6-dpmixer-J2_1.0",
+   "file": "j1j2-6x6-dpmixer-J2_1.0.nqsb",
+   "sha256": "68cfc790b0745f5218e49db8a4bb3ebe4cc0dc24f97b1428e21eb57f981e511b",
+   "bytes": 656913,
+   "facets": {
+    "system": "j1j2",
+    "arch": "dpmixer",
+    "lattice": "6x6",
+    "phase": "J2=1.0",
+    "method": "gauge-anneal"
+   },
+   "num_samples": 131072,
+   "num_sites": 36,
+   "observables": {
+    "order_magnetization_z": 0.0,
+    "order_magnetization_z_std": 0.0,
+    "order_abs_magnetization_z": 0.0,
+    "order_ferro_z2": 0.0,
+    "order_neel_z2": 0.005896956659853458,
+    "order_stripe_x_z2": 0.06296934932470322,
+    "order_stripe_y_z2": 0.2390882819890976,
+    "order_stripe_z2": 0.2390882819890976,
+    "order_density": 0.5,
+    "order_checkerboard_density2": 0.0014742391649633646
+   }
+  }
+ ]
+}
